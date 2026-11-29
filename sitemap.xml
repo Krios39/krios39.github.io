@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- Resume: Ruslan Nechshadimov, Senior Fullstack Engineer -->
+  <url>
+    <loc>https://krios39.github.io/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <image:image><image:loc>https://krios39.github.io/og-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://krios39.github.io/Ruslan_Nechshadimov_CV.pdf</loc>
+    <lastmod>2026-11-12</lastmod>
+  </url>
+  <!-- Project: school timetabling by heuristic optimisation -->
+  <url>
+    <loc>https://krios39.github.io/kazakhstan-school-timetabling/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://krios39.github.io/kazakhstan-school-timetabling/demo.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://krios39.github.io/kazakhstan-school-timetabling/school.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://krios39.github.io/kazakhstan-school-timetabling/poster.pdf</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+</urlset>
