@@ -204,6 +204,26 @@ h2{font-size:clamp(1.5rem,2.4vw,1.9rem);letter-spacing:-.02em;font-weight:650;ma
   .facts .edu-m{display:block}
   .edu-m dd{font-size:.82rem;white-space:nowrap}
 }
+.tl-sum,.par{display:none}
+@media screen and (max-width:640px){
+  .tl-sum{display:block;margin:0 0 14px;padding:12px 14px 10px}
+  .tl-sum .nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px;font-size:.74rem;line-height:1.3;color:var(--muted)}
+  .tl-sum .nums a{color:inherit;text-decoration:none}
+  .tl-sum .nums a b{color:var(--accent)}
+  .tl-sum .nums b{display:block;font-size:1.12rem;line-height:1.25;color:var(--ink);font-weight:700;white-space:nowrap}
+  .tl-sum .mini{position:relative;height:42px;margin-top:12px}
+  .tl-sum .mini button{all:unset;cursor:pointer;position:absolute;top:0;height:10px;box-sizing:border-box;border-radius:999px;background:var(--accent);-webkit-tap-highlight-color:transparent}
+  .tl-sum .mini button::after{content:"";position:absolute;inset:-4px 0}
+  .tl-sum .mini button.p{top:16px;opacity:.55}
+  .tl-sum .mini button.f{top:16px;background:var(--hl-2)}
+  .tl-sum .mini button.j{top:32px;min-width:10px;background:var(--proj)}
+  .tl-sum .mini button.j::after{inset:-4px -8px}
+  .tl-sum .mini button:active{filter:brightness(1.2)}
+  .tl-sum .mini button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .tl-sum .ends{display:flex;justify-content:space-between;margin-top:3px;font-size:.68rem;color:var(--muted)}
+  .par{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:3px 9px;border-radius:999px;font-size:.74rem;font-weight:500;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+  .par::before{content:"";width:10px;height:9px;background:linear-gradient(var(--accent) 0 0) 0 0/100% 3px no-repeat,linear-gradient(var(--accent) 0 0) 0 100%/100% 3px no-repeat}
+}
 .projects{display:grid;gap:16px}
 .proj>header:last-child{margin-bottom:0}
 .proj h3 a{color:inherit;text-decoration:none}
@@ -406,9 +426,15 @@ h2{font-size:clamp(1.5rem,2.4vw,1.9rem);letter-spacing:-.02em;font-weight:650;ma
       <h2 id="exp-h">Experience</h2>
       <button class="expand-all" type="button" aria-pressed="false">Expand all</button>
     </div>
+    <div class="card tl-sum">
+      <div class="nums"><span><b id="yrs">6+ years</b>of commercial work</span><span><b>5 roles</b>no gaps since 2020</span><a href="#projects"><b>2 projects</b>on the side</a></div>
+      <div class="mini"><button type="button" class="" data-job="arview" style="left:1.19%;width:41.2%" aria-label="ARVIEW, 2020 to 2022. Show details"></button><button type="button" class="" data-job="bcc" style="left:42.86%;width:31.7%" aria-label="Bank CenterCredit, 2023 to 2025. Show details"></button><button type="button" class="" data-job="forte" style="left:75%;width:25%" aria-label="Forte Bank, 2025 to 2027. Show details"></button><button type="button" class="p" data-job="leam" style="left:41.67%;width:29.76%" aria-label="LEAM, part-time, 2022 to 2024. Show details"></button><button type="button" class="f" data-job="just-edu" style="left:78.57%;width:21.43%" aria-label="Just Edu, 2025 to present. Show details"></button><button type="button" class="j" data-job="secret-bot" style="left:84.52%;width:1.19%" aria-label="Some Secret Telegram Bot, December 2025. Show details"></button><button type="button" class="j" data-job="timetabling" style="left:96.43%;width:3.57%" aria-label="School timetabling, October to December 2026. Show details"></button></div>
+      <div class="ends"><span>2020</span><span>Today</span></div>
+    </div>
     <div class="jobs">
       <article class="card job" id="just-edu">
         <header><div><h3>Just Edu <span class="tag founder">Co-founder</span></h3><div class="role">Co-founder & CTO</div></div><div class="when">Jul 2025 — Present</div></header>
+      <div><span class="par">In parallel with Forte Bank</span></div>
         <p class="context">EdTech web platform for schools and individual teachers: a desktop-first workspace for teachers and a mobile-first one for students. Team of 3, piloting in 3 schools.</p>
         <ul id="just-edu-list"><li>Applied academic research to lesson quality: reviewed 62 sources on LLM self-correction, verification and evaluation, and rebuilt the lesson generation pipeline around what they show.</li><li>Built an AI grading pipeline: LLMs read answers from scanned student work and write personalized feedback.</li><li>Cut LLM costs enough to keep unit economics positive at a price individual teachers can afford, not just schools.</li><li class="more">Replaced the general self-check with narrow LLM judges, one error type per call: the judge lists every occurrence first, then gives a verdict. Each fix is rechecked and rolled back if it makes the lesson worse.</li><li class="more">Built a multi-agent development pipeline (test writer, coverage critic, coder, reviewer) that sped up delivery without losing quality.</li><li class="more">Built AI content generation: curricula aligned with national standards and multi-year teaching plans, and editable lesson slide decks with AI-generated illustrations.</li><li class="more">Designed one multi-tenant model for both individual teachers and schools: directors, invitations, class ownership, co-teachers, subject assignment.</li><li class="more">Refactored the backend into a modular monolith (identity, school structure, billing, curriculum, content, evaluation, notifications, admin), with module boundaries enforced by custom ESLint rules.</li><li class="more">Made agent-written code safe to merge by turning review rules into CI gates: migration-safety linter, schema-drift detection, and a required integration test for every endpoint.</li><li class="more">Set up Docker-based CI/CD with staging and production, automated database migrations, and parallel integration tests against real Postgres.</li></ul>
         <div class="job-foot"><div class="stack"><span>Nuxt</span><span>Vue</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span><span>Drizzle</span><span>LLM APIs</span><span>Docker</span><span>ESLint</span></div><button class="toggle" type="button" aria-expanded="false" aria-controls="just-edu-list" data-more="Show 7 more"><span>Show 7 more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
@@ -427,6 +453,7 @@ h2{font-size:clamp(1.5rem,2.4vw,1.9rem);letter-spacing:-.02em;font-weight:650;ma
       </article>
       <article class="card job" id="leam">
         <header><div><h3>LEAM <span class="tag part">Part-time</span></h3><div class="role">Lead Frontend Developer</div></div><div class="when">Dec 2022 — Dec 2024</div></header>
+      <div><span class="par">In parallel with Bank CenterCredit</span></div>
         
         <ul id="leam-list"><li>Led frontend development of a startup that takes body measurements from photos: the client app for an atelier and the admin panel for an embeddable widget for online clothing stores.</li><li>Led the frontend of a startup for managing mining farms: architecture, task planning, mentoring and hands-on development.</li></ul>
         <div class="job-foot"><div class="stack"><span>React</span></div></div>
@@ -542,7 +569,7 @@ h2{font-size:clamp(1.5rem,2.4vw,1.9rem);letter-spacing:-.02em;font-weight:650;ma
     var open=all.getAttribute('aria-pressed')!=='true';
     jobs.forEach(function(j){ setOpen(j,open); }); syncAll();
   });
-  document.querySelectorAll('.bar').forEach(function(bar){
+  document.querySelectorAll('.bar,.mini button').forEach(function(bar){
     bar.addEventListener('click',function(){
       var job=document.getElementById(bar.dataset.job); if(!job) return;
       setOpen(job,true); syncAll();
@@ -563,6 +590,13 @@ h2{font-size:clamp(1.5rem,2.4vw,1.9rem);letter-spacing:-.02em;font-weight:650;ma
   if(nowMark){
     var d=new Date(), mo=(d.getFullYear()-2020)*12+d.getMonth()+(d.getDate()-1)/31;
     nowMark.style.left=Math.max(0,Math.min(100,mo/84*100)).toFixed(2)+'%';
+  }
+
+  // Years of experience, counted from February 2020 to today
+  var yrs=document.getElementById('yrs');
+  if(yrs){
+    var t=new Date(), n=t.getFullYear()-2020-((t.getMonth()<1)?1:0);
+    if(n>=6) yrs.textContent=n+'+ years';
   }
   var cp=document.querySelector('.copy'), msg=document.querySelector('.copied');
   cp.addEventListener('click',function(){
