@@ -86,6 +86,8 @@
 /* Medeo Sans 1.1. Copyright 2026 The Medeo Project Authors, SIL Open Font License 1.1 (see OFL.txt): https://github.com/DNFDEVS/medeo-font */
 @font-face{font-family:"Medeo Sans";font-style:normal;font-weight:100 900;font-display:swap;
   src:url("fonts/MedeoSansVariable.woff2") format("woff2")}
+@font-face{font-family:"Medeo Sans";font-style:italic;font-weight:100 900;font-display:swap;
+  src:url("fonts/MedeoSansVariable-Italic-latin.woff2") format("woff2")}
 
 /* ===== palette ===== */
 :root{--bg:#FFFFFF;--ink:#0A1233;--ink-2:#283152;--muted:#5F6787;--dim:#A7AEC6;--hl:#1F45FF;--card:#F1F4FF;--card-line:#E3E8FA;--line:#E1E5F3;--chip:#FFFFFF;--head:rgba(255,255,255,.86);--accent:#1F45FF;--accent-hover:#1636D9;--on-accent:#FFFFFF;--accent-soft:#E2E8FF;--accent-ink:#1636D9;--hl-2:#FF6B0F;--on-hl-2:#1F0B00;--foot:#0A1233;--foot-ink:#FFFFFF;--foot-h:#FF7A1F;--foot-muted:#9DA6C8;--foot-line:rgba(255,255,255,.14);--foot-soft:rgba(255,255,255,.08);--alt-bg:transparent;--alt-fg:var(--hl-2);}
@@ -321,7 +323,7 @@ h2{font-size:clamp(1.5rem,2.4vw,1.9rem);letter-spacing:-.02em;font-weight:650;ma
 @media print{
   @page{size:A4;margin:13mm 14mm}
   :root,:root[data-theme]{--bg:#fff;--ink:#111;--ink-2:#111;--muted:#555;--dim:#111;--hl:#111;--card:#fff;--card-line:#fff;--line:#d9d9d9;--chip:#fff;--accent:#111;--accent-ink:#111;--accent-soft:#eee;--hl-2:#eee;--on-hl-2:#111}
-  html{font-size:12.4px}
+  html{font-size:12.1px}
   body{line-height:1.42}
   .top,.cta,.avail,.tl-wrap,.foot,.hero h1,.hname,.eyebrow,.toggle,.expand-all{display:none!important}
   .print-only{display:block!important}
@@ -372,7 +374,7 @@ h2{font-size:clamp(1.5rem,2.4vw,1.9rem);letter-spacing:-.02em;font-weight:650;ma
     <div>
       <p class="hname">Ruslan Nechshadimov</p>
       <p class="eyebrow"><b aria-hidden="true"></b>Senior Fullstack Engineer · Tartu, Estonia</p>
-      <h1>I build <em>web products</em> end to end and <em class="alt">measure</em> whether they work.</h1>
+      <h1>I build <em>web products</em> end to end and <em class="alt">make them work</em>.</h1>
       <div class="print-only">
         <p class="pname">Ruslan Nechshadimov</p>
         <p class="prole">Senior Fullstack Engineer, TypeScript</p>
@@ -386,9 +388,10 @@ h2{font-size:clamp(1.5rem,2.4vw,1.9rem);letter-spacing:-.02em;font-weight:650;ma
     </div>
     <div class="card about">
       <div class="about-text" id="about-text">
-      <p>I build products end to end and care about what they cost to run. At Just Edu a generated lesson costs cents, low enough for a single teacher to afford.</p>
-      <p>When a problem is new to me, I start with the research. To cut errors in AI-generated lessons I reviewed 62 papers and engineering write-ups, rebuilt the checking pipeline around what they show, and measured it against the old one.</p>
-      <p>I work well with AI agents: they make me much faster, and quality holds, because the architecture, the task specs and the final review stay with me.</p>
+      <p>I've been building and maintaining all kinds of systems for many years now, and doing it well: with my head switched on, not just to the spec.</p>
+      <p>In the last couple of years writing code got easier and faster. That left more time for the deeper things, like architecture, fault tolerance and security, even in small apps. I'm really glad about that. To me it is a <strong>breath of fresh air</strong> for software engineering as a whole.</p>
+      <p>But with great power comes great responsibility. While some people use AI agents to ship 100 features a month instead of 10 <em>before AI</em>, I ship 30 to 40, at a different level of quality and always deeper in the business context.</p>
+      <p>I'm not just a go-between for business and product. <strong>I make business decisions work.</strong></p>
       </div>
       <button class="toggle about-more" type="button" aria-expanded="false" aria-controls="about-text"><span>Show more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <dl class="facts">
