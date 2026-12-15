@@ -192,6 +192,9 @@ h2{font-size:clamp(1.5rem,2.4vw,1.9rem);letter-spacing:-.02em;font-weight:650;ma
 #timeline .bar.part span{display:inline-block;margin:2px 0 0 2px;padding:0 6px;line-height:16px;border-radius:4px;background:var(--card,#fff);color:var(--accent)}
 #timeline .bar.out{overflow:visible;min-width:12px;border-radius:999px}
 #timeline .bar.out span{position:absolute;right:calc(100% + 6px);top:0;padding:0;color:var(--muted);font-weight:500;overflow:visible}
+#timeline .bar.h1,#timeline .bar.h2{height:9px}
+#timeline .bar.h2{top:13px}
+#timeline .bar.h1 span,#timeline .bar.h2 span{font-size:.64rem;line-height:9px}
 #timeline .bar:not(.part):not(.out)+.bar:not(.out){box-shadow:-2px 0 0 var(--card,#fff)}
 #timeline .bar.part{box-shadow:inset 0 0 0 1.5px var(--accent)}
 }
@@ -220,6 +223,11 @@ h2{font-size:clamp(1.5rem,2.4vw,1.9rem);letter-spacing:-.02em;font-weight:650;ma
   .tl-sum .mini button.f{top:16px;background:var(--hl-2)}
   .tl-sum .mini button.j{top:32px;min-width:10px;background:var(--proj)}
   .tl-sum .mini button.j::after{inset:-4px -8px}
+  .tl-sum .mini button.j1,.tl-sum .mini button.j2{height:5px}
+  .tl-sum .mini button.j1{top:30px}
+  .tl-sum .mini button.j2{top:38px}
+  .tl-sum .mini button.j1::after,.tl-sum .mini button.j2::after{inset:-2px -8px}
+  .tl-sum .mini{height:45px}
   .tl-sum .mini button:active{filter:brightness(1.2)}
   .tl-sum .mini button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .tl-sum .ends{display:flex;justify-content:space-between;margin-top:3px;font-size:.68rem;color:var(--muted)}
@@ -410,7 +418,7 @@ h2{font-size:clamp(1.5rem,2.4vw,1.9rem);letter-spacing:-.02em;font-weight:650;ma
       <div role="list" aria-label="Career timeline">
         <div class="tl-row" role="listitem"><div class="tl-name">Main job</div><div class="track"><button type="button" class="bar lab " data-job="arview" style="left:1.19%;width:41.47%" aria-label="ARVIEW: Fullstack Developer, February 2020 to December 2022. Show details"><span>ARVIEW</span></button><button type="button" class="bar lab " data-job="bcc" style="left:42.86%;width:31.94%" aria-label="Bank CenterCredit: Frontend Developer, January 2023 to April 2025. Show details"><span>Bank CenterCredit</span></button><button type="button" class="bar lab " data-job="forte" style="left:75.00%;width:25.00%" aria-label="Forte Bank: Frontend Developer, April 2025 to January 2027. Show details"><span>Forte Bank</span></button></div></div>
         <div class="tl-row" role="listitem"><div class="tl-name">In parallel</div><div class="track"><button type="button" class="bar lab part" data-job="leam" style="left:41.67%;width:29.76%" aria-label="LEAM: Lead Frontend Developer, part-time, December 2022 to December 2024. Show details"><span>LEAM</span></button><button type="button" class="bar lab founder" data-job="just-edu" style="left:78.57%;width:21.43%" aria-label="Just Edu: Co-founder and CTO, July 2025 to present. Show details"><span>Just Edu</span></button></div></div>
-        <div class="tl-row" role="listitem"><div class="tl-name">Projects</div><div class="track"><button type="button" class="bar lab proj out" data-job="secret-bot" style="left:84.52%;width:1.19%" aria-label="Some Secret Telegram Bot: project, December 2025. Show details"><span>Telegram bot</span></button><button type="button" class="bar lab proj out" data-job="timetabling" style="left:96.43%;width:3.57%" aria-label="School timetabling: course project, October to December 2026. Show details"><span>Timetabling</span></button></div></div>
+        <div class="tl-row" role="listitem"><div class="tl-name">Projects</div><div class="track"><button type="button" class="bar lab proj out" data-job="secret-bot" style="left:84.52%;width:1.19%" aria-label="Some Secret Telegram Bot: project, December 2025. Show details"><span>Telegram bot</span></button><button type="button" class="bar lab proj out h1" data-job="tree-species" style="left:96.43%;width:3.57%" aria-label="Tree species from space: course project, October to December 2026. Show details"><span>Tree species</span></button><button type="button" class="bar lab proj out h2" data-job="timetabling" style="left:96.43%;width:3.57%" aria-label="School timetabling: course project, October to December 2026. Show details"><span>Timetabling</span></button></div></div>
       </div>
       <div class="tl-foot">
         <div class="ticks" aria-hidden="true"><span style="left:0.00%">2020</span><span style="left:14.29%">2021</span><span style="left:28.57%">2022</span><span style="left:42.86%">2023</span><span style="left:57.14%">2024</span><span style="left:71.43%">2025</span><span style="left:85.71%">2026</span><span class="now" style="left:99.20%">Today</span></div>
@@ -430,8 +438,8 @@ h2{font-size:clamp(1.5rem,2.4vw,1.9rem);letter-spacing:-.02em;font-weight:650;ma
       <button class="expand-all" type="button" aria-pressed="false">Expand all</button>
     </div>
     <div class="card tl-sum">
-      <div class="nums"><span><b id="yrs">6+ years</b>of commercial work</span><span><b>5 roles</b>no gaps since 2020</span><a href="#projects"><b>2 projects</b>on the side</a></div>
-      <div class="mini"><button type="button" class="" data-job="arview" style="left:1.19%;width:41.2%" aria-label="ARVIEW, 2020 to 2022. Show details"></button><button type="button" class="" data-job="bcc" style="left:42.86%;width:31.7%" aria-label="Bank CenterCredit, 2023 to 2025. Show details"></button><button type="button" class="" data-job="forte" style="left:75%;width:25%" aria-label="Forte Bank, 2025 to 2027. Show details"></button><button type="button" class="p" data-job="leam" style="left:41.67%;width:29.76%" aria-label="LEAM, part-time, 2022 to 2024. Show details"></button><button type="button" class="f" data-job="just-edu" style="left:78.57%;width:21.43%" aria-label="Just Edu, 2025 to present. Show details"></button><button type="button" class="j" data-job="secret-bot" style="left:84.52%;width:1.19%" aria-label="Some Secret Telegram Bot, December 2025. Show details"></button><button type="button" class="j" data-job="timetabling" style="left:96.43%;width:3.57%" aria-label="School timetabling, October to December 2026. Show details"></button></div>
+      <div class="nums"><span><b id="yrs">6+ years</b>of commercial work</span><span><b>5 roles</b>no gaps since 2020</span><a href="#projects"><b>3 projects</b>on the side</a></div>
+      <div class="mini"><button type="button" class="" data-job="arview" style="left:1.19%;width:41.2%" aria-label="ARVIEW, 2020 to 2022. Show details"></button><button type="button" class="" data-job="bcc" style="left:42.86%;width:31.7%" aria-label="Bank CenterCredit, 2023 to 2025. Show details"></button><button type="button" class="" data-job="forte" style="left:75%;width:25%" aria-label="Forte Bank, 2025 to 2027. Show details"></button><button type="button" class="p" data-job="leam" style="left:41.67%;width:29.76%" aria-label="LEAM, part-time, 2022 to 2024. Show details"></button><button type="button" class="f" data-job="just-edu" style="left:78.57%;width:21.43%" aria-label="Just Edu, 2025 to present. Show details"></button><button type="button" class="j" data-job="secret-bot" style="left:84.52%;width:1.19%" aria-label="Some Secret Telegram Bot, December 2025. Show details"></button><button type="button" class="j j1" data-job="tree-species" style="left:96.43%;width:3.57%" aria-label="Tree species from space, October to December 2026. Show details"></button><button type="button" class="j j2" data-job="timetabling" style="left:96.43%;width:3.57%" aria-label="School timetabling, October to December 2026. Show details"></button></div>
       <div class="ends"><span>2020</span><span>Today</span></div>
     </div>
     <div class="jobs">
@@ -473,6 +481,18 @@ h2{font-size:clamp(1.5rem,2.4vw,1.9rem);letter-spacing:-.02em;font-weight:650;ma
   <section id="projects" aria-labelledby="proj-h">
     <div class="sec-head"><h2 id="proj-h">Projects</h2></div>
     <div class="projects">
+    <article class="card job proj" id="tree-species">
+      <header><div><h3><a href="https://krios39.github.io/ml-tree-species/">Tree species from space</a></h3><div class="role">Machine Learning course project, University of Tartu, team of 4</div></div><div class="when">Oct — Dec 2026</div></header>
+      <p class="context">Predicts the tree species of Estonian forest stands from Sentinel-2 satellite time series, with Forest Registry records as labels.</p>
+      <ul>
+        <li>Managed the project for a team of four: talked to the project partner and the course staff, wrote the report and gave the presentations.</li>
+        <li>Got the satellite data for the whole of Estonia. One free account's monthly quota covers only part of the country, so I talked other people into lending theirs and split the download across the accounts.</li>
+        <li>Built the web map of predictions: anyone can upload their own model's output and compare it with the registry.</li>
+        <li>The team's stacked ensemble of 8 neural networks reaches 93.5% accuracy over 7 species on held-out stands.</li>
+      </ul>
+      <div class="job-foot"><div class="stack"><span>Project management</span><span>Stakeholder communication</span><span>Presentations</span><span>Sentinel-2</span><span>Leaflet</span><span>JavaScript</span></div></div>
+      <div class="proj-links"><a href="https://krios39.github.io/ml-tree-species/">Open the map →</a><a href="https://github.com/andersaa1/tree-species-ml">Code on GitHub →</a></div>
+    </article>
     <article class="card job proj" id="timetabling">
       <header><div><h3><a href="kazakhstan-school-timetabling/">School timetabling by heuristic optimisation</a></h3><div class="role">Algorithmics course project, University of Tartu</div></div><div class="when">Oct — Dec 2026</div></header>
       <p class="context">Weekly timetables for secondary schools in Kazakhstan, grades 5–11, treated as graph colouring. The solver runs in the browser.</p>
